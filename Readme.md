@@ -56,19 +56,22 @@ graph TD
         Planner[Planner Agent]
         Reviewer[Reviewer Agent]
         Estimator[Estimator Agent]
+        Synthesizer[Synthesizer Agent]
     end
     
     Pipeline --> Planner
     Planner -- Decision: microservices? --> Reviewer
     Planner -- Decision: other --> Estimator
     Reviewer --> Estimator
+    Estimator --> Synthesizer
     
     Planner -.-> Memory[(Memory Store)]
-    Reviewer -.-> LLM[OpenRouter API]
+    Reviewer -.-> LLM[Groq API]
     Estimator -.-> LLM
     Planner -.-> LLM
+    Synthesizer -.-> LLM
     
-    Estimator --> Result[Final JSON Result]
+    Synthesizer --> Result[Final Markdown Report]
     Result --> UI
 ```
 
@@ -81,7 +84,7 @@ graph LR
     
     subgraph Logic
         A[agents/] --> T[tools/llm.py]
-        T --> API[OpenRouter]
+        T --> API[Groq]
     end
     
     subgraph Persistence
@@ -104,7 +107,8 @@ graph LR
 │   ├── agents/         # Specialist Agent definitions
 │   │   ├── estimator_agent.py
 │   │   ├── planner_agent.py
-│   │   └── reviewer_agent.py
+│   │   ├── reviewer_agent.py
+│   │   └── synthesizer_agent.py
 │   ├── config/         # System configuration
 │   │   └── settings.py
 │   ├── graph/          # LangGraph Orchestration
@@ -134,7 +138,8 @@ graph LR
     -   Otherwise, it skips directly to the `Estimator Agent` to save tokens and time.
 4.  **Specialized Review**: The `Reviewer Agent` examines the planned architecture for risks and suggests architectural improvements.
 5.  **Project Estimation**: The `Estimator Agent` calculates the expected timeline, team composition, and overall project complexity.
-6.  **Output Synthesis**: The system aggregates all agent outputs, ensures they are valid JSON, and displays them in an interactive format in the UI.
+6.  **Report Synthesis**: The **Synthesizer Agent** aggregates all technical data from previous steps into a cohesive, professional-grade Markdown report, including formatted tables and architectural recommendations.
+7.  **Output Display**: The system ensures all outputs are validated and renders the final report and data metrics in an interactive format in the UI.
 
 ---
 
@@ -176,7 +181,7 @@ Open your browser and navigate to the local URL (typically `http://localhost:850
 
 -   **Document Ingestion**: Supports uploading PDF and Word (.docx) documents to provide deeper context for requirements analysis.
 -   **Intelligent Routing**: Skips unnecessary steps for simple monolithic projects while adding deep review layers for complex microservices.
--   **Model Fallback**: Automatically tries multiple models (Claude 3.5 Sonnet -> Claude 3 Haiku) if the primary model is unavailable.
+-   **Model Fallback**: Automatically tries multiple models (Llama 3.3 70B -> Llama 3.1 70B -> Llama 3.1 8B) if the primary model is unavailable.
 -   **Contextual Memory**: Remembers previous requirements to maintain consistency across a session.
 -   **Structured Output**: Every agent output is strictly validated as JSON, making it ready for integration with other systems.
 
