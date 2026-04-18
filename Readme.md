@@ -125,7 +125,11 @@ graph LR
 │   ├── ui/             # Frontend application
 │   │   └── app.py
 │   └── main.py         # Internal entry point
+├── tests/              # Automated Test Suite
+│   ├── e2e/            # End-to-End full pipeline tests
+│   └── unit/           # Specialized component tests
 ├── screenshots/        # Project screenshots
+├── pytest.ini          # Pytest configurations
 ├── requirements.txt    # Project dependencies
 └── Readme.md           # Project documentation
 ```
