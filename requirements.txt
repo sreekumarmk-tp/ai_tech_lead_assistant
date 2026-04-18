@@ -1,4 +1,3 @@
-
 langgraph
 requests
 streamlit
@@ -6,3 +5,4 @@ groq
 python-dotenv
 pypdf
 python-docx
+pytest

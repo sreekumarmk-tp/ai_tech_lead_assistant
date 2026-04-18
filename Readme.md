@@ -26,6 +26,9 @@ At its core, the system uses **LangGraph** to manage the state and flow between 
 ### 4. Project Delivery Estimate
 ![Estimate](screenshots/4_Estimate.png)
 
+### 5. Automated Testing & Coverage
+![Test Coverage Report](screenshots/5_TestCoverage.png)
+
 ---
 
 ## 🛠️ Tech Stack
@@ -174,6 +177,44 @@ streamlit run src/ui/app.py
 
 ### Step 4: Access the Dashboard
 Open your browser and navigate to the local URL (typically `http://localhost:8501`).
+
+---
+
+## 🧪 Testing
+
+This project uses `pytest` for unit and end-to-end testing, alongside `pytest-cov` for assessing test coverage spanning agents, graph pipelines, internal schemas, and tools.
+
+### Running Tests
+To run the automated tests locally, run:
+```bash
+python3 -m pytest tests/
+```
+
+### Checking Test Coverage
+To generate a test coverage report mapped to all modules and view missing path breakdowns, run:
+```bash
+python3 -m pytest tests/ --cov=src --cov-report=term-missing
+```
+
+**Sample Output:**
+```text
+===================================== tests coverage =====================================
+____________________ coverage: platform linux, python 3.13.11-final-0 ____________________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+src/__init__.py                       0      0   100%
+src/agents/__init__.py                0      0   100%
+src/agents/estimator_agent.py         5      0   100%
+src/agents/planner_agent.py          10      0   100%
+src/agents/reviewer_agent.py          5      0   100%
+src/agents/synthesizer_agent.py       5      0   100%
+src/graph/pipeline.py                21      0   100%
+...
+---------------------------------------------------------------
+TOTAL                               335    122    64%
+=================================== 28 passed in 2.07s ===================================
+```
 
 ---
 
